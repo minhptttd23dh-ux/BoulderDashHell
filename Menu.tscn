@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://c31eqlmqadl6x"]
+
+[ext_resource type="FontFile" uid="uid://bhcie3pmlwdvi" path="res://Fonts/title.otf" id="1_5yleq"]
+[ext_resource type="Script" uid="uid://br1f5x5da1gww" path="res://Code/MainMenuSettings.cs" id="1_ylpcl"]
+[ext_resource type="Texture2D" uid="uid://dna33duq83jy2" path="res://Art/Background.png" id="2_hcwhg"]
+[ext_resource type="FontFile" uid="uid://dmd7ji86i0c4q" path="res://Fonts/body.ttf" id="2_ylpcl"]
+[ext_resource type="Script" uid="uid://cdr431efa0h6f" path="res://Code/MenuTab.cs" id="3_cx167"]
+[ext_resource type="Script" uid="uid://b24mhftrnujbh" path="res://Code/StartButton.cs" id="5_dolsu"]
+[ext_resource type="Script" uid="uid://cjsl3kl0kitfh" path="res://Code/LoadGameButton.cs" id="5_n4eug"]
+[ext_resource type="PackedScene" uid="uid://cv7uadpuosi7g" path="res://Main.tscn" id="6_dlksc"]
+
+[node name="MainMenu" type="Control" unique_id=517630192]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ylpcl")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1275815801]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -641.0
+offset_top = -356.0
+offset_right = 638.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hcwhg")
+
+[node name="Label" type="Label" parent="." unique_id=1600109059]
+layout_mode = 0
+offset_left = -171.5
+offset_top = -357.0
+offset_right = 171.5
+offset_bottom = -251.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_5yleq")
+theme_override_font_sizes/font_size = 80
+text = "Satanic Boulder Dash"
+
+[node name="MenuTab" type="PanelContainer" parent="." unique_id=2047118953]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_cx167")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuTab" unique_id=1742013357]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="MenuTab/VBoxContainer" unique_id=1746267816]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ylpcl")
+theme_override_font_sizes/font_size = 25
+text = "Start The Game"
+script = ExtResource("5_n4eug")
+sceneToSwitchTo = ExtResource("6_dlksc")
+
+[node name="Options" type="Button" parent="MenuTab/VBoxContainer" unique_id=875885841 node_paths=PackedStringArray("SwitchToMenu")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ylpcl")
+theme_override_font_sizes/font_size = 25
+text = "Options"
+script = ExtResource("5_dolsu")
+SwitchToMenu = NodePath("../../../MenuTab2")
+
+[node name="Quit" type="Button" parent="MenuTab/VBoxContainer" unique_id=707903356]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ylpcl")
+theme_override_font_sizes/font_size = 25
+text = "Quit"
+
+[node name="MenuTab2" type="PanelContainer" parent="." unique_id=205678534]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_cx167")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuTab2" unique_id=657103776]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuTab2/VBoxContainer" unique_id=1934633272]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_5yleq")
+theme_override_font_sizes/font_size = 60
+text = "Options"
+
+[node name="GoBack" type="Button" parent="MenuTab2/VBoxContainer" unique_id=373925496]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8745098, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ylpcl")
+theme_override_font_sizes/font_size = 25
+text = "Go Back"
+
+[connection signal="pressed" from="MenuTab/VBoxContainer/Quit" to="." method="OnQuitPressed"]
+[connection signal="pressed" from="MenuTab2/VBoxContainer/GoBack" to="MenuTab2" method="OnMenuReturnButtonPressed"]
