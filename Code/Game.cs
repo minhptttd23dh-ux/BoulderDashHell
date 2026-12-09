@@ -58,6 +58,7 @@ namespace BoulderDash
 		private bool _hintHidden;
 		private bool _tutorial;
 
+<<<<<<< HEAD
 		private int _levelIndex;
 		private int _diamonds;
 		private int _needed;
@@ -69,6 +70,19 @@ namespace BoulderDash
 		private State _state = State.Playing;
 		private float _stateTime;
 		private string _endLine = "";
+=======
+		private int _levelIndex;
+		private int _diamonds;
+		private int _needed;
+		private int _score;
+		private int _scoreAtLevelStart;
+		private float _timeLeft;
+		private float _playerTimer;
+		private float _physicsTimer;
+		private State _state = State.Playing;
+		private float _stateTime;
+		private string _endLine = "";
+>>>>>>> fc072a759fb3118ad40b94721638bb7546d1b4a2
 
 		private static readonly string[] DeathLines =
 		{
@@ -89,6 +103,7 @@ namespace BoulderDash
 		private Font _font;
 		private Font _titleFont;
 
+<<<<<<< HEAD
 		private const int DiamondFrames = 8;
 		private Texture2D _diamondSheet;
 
@@ -97,9 +112,20 @@ namespace BoulderDash
 
 		private const int BoulderFrames = 5;
 		private Texture2D _boulderSheet;
+=======
+		private const int DiamondFrames = 8;
+		private Texture2D _diamondSheet;
+
+		private const int EnemyFrames = 4;
+		private Texture2D _enemySheet;
+
+		private const int BoulderFrames = 5;
+		private Texture2D _boulderSheet;
+>>>>>>> fc072a759fb3118ad40b94721638bb7546d1b4a2
 
 		private readonly Dictionary<string, Texture2D> _textures = new Dictionary<string, Texture2D>();
 
+<<<<<<< HEAD
 		public override void _Ready()
 		{
 			foreach (string name in new[] { "dirt", "wall", "boulder", "diamond", "exit", "exit_closed", "player", "skeleton", "key", "door", "floor", "background" })
@@ -115,6 +141,23 @@ namespace BoulderDash
 					}
 				}
 			}
+=======
+		public override void _Ready()
+		{
+			foreach (string name in new[] { "dirt", "wall", "boulder", "diamond", "exit", "exit_closed", "player", "skeleton", "key", "door", "floor", "background" })
+			{
+				string plain = name.Replace("_", "");
+				foreach (string file in new[] { Capitalise(name), Capitalise(plain), name, plain })
+				{
+					string path = "res://Art/" + file + ".png";
+					if (ResourceLoader.Exists(path))
+					{
+						_textures[name] = GD.Load<Texture2D>(path);
+						break;
+					}
+				}
+			}
+>>>>>>> fc072a759fb3118ad40b94721638bb7546d1b4a2
 
 			_diamondSheet = FindSheet("diamond");
 
@@ -136,7 +179,7 @@ namespace BoulderDash
 		}
 		private void StartMusic()
 		{
-			const string path = "res://Audio/hellawaitsdemo.mp3";
+			const string path = "res://Audio/satanicboulderdash.mp3";
 			if (!ResourceLoader.Exists(path))
 			{
 				return;
@@ -191,6 +234,7 @@ namespace BoulderDash
 		}
 
 
+<<<<<<< HEAD
 		private void LoadLevel(int index)
 		{
 			_levelIndex = index;
@@ -231,6 +275,48 @@ namespace BoulderDash
 			_playerTimer = 0;
 			_physicsTimer = 0;
 			_state = State.Playing;
+=======
+		private void LoadLevel(int index)
+		{
+			_levelIndex = index;
+			_scoreAtLevelStart = _score;
+			Levels.LevelData data = Levels.All[index];
+			string number = (index + 1).ToString("00");
+			string levelPath = "res://Levels/level_" + number + ".tscn";
+			if (!ResourceLoader.Exists(levelPath))
+			{
+				levelPath = "res://Levels/level" + number + ".tscn";
+			}
+			Node levelRoot = GD.Load<PackedScene>(levelPath).Instantiate();
+			TileMapLayer layer = levelRoot.GetNode<TileMapLayer>("Tiles");
+			Rect2I area = layer.GetUsedRect();
+			_width = area.Size.X;
+			_height = area.Size.Y;
+			_grid = new Tile[_width, _height];
+			_falling = new bool[_width, _height];
+			_moved = new bool[_width, _height];
+			_wobbling = new bool[_width, _height];
+			_idle = 0;
+			_keys = 0;
+			_offset = new Vector2[_width, _height];
+			_hintHidden = false;
+			_tutorial = data.Tutorial;
+			_needed = data.DiamondsNeeded;
+			_killsNeeded = data.KillsNeeded;
+			_kills = 0;
+			_driftSeconds = data.DriftSeconds;
+			_driftTimer = 0;
+			_timeLeft = data.TimeSeconds;
+			_title = data.Title ?? "";
+			_hint = data.Hint ?? "";
+			_enemyTimer = 0;
+			_levelClock = 0;
+			_enemies.Clear();
+			_diamonds = 0;
+			_playerTimer = 0;
+			_physicsTimer = 0;
+			_state = State.Playing;
+>>>>>>> fc072a759fb3118ad40b94721638bb7546d1b4a2
 
 			for (int y = 0; y < _height; y++)
 			{
@@ -324,9 +410,18 @@ namespace BoulderDash
 				return;
 			}
 
+<<<<<<< HEAD
 			Vector2I chosen = spots[(int)(_rng.Randi() % (uint)spots.Count)];
 			_grid[oldExit.X, oldExit.Y] = Tile.Dirt;
 			_grid[chosen.X, chosen.Y] = Tile.Exit;
 		}
 	}
 }
+=======
+			Vector2I chosen = spots[(int)(_rng.Randi() % (uint)spots.Count)];
+			_grid[oldExit.X, oldExit.Y] = Tile.Dirt;
+			_grid[chosen.X, chosen.Y] = Tile.Exit;
+		}
+	}
+}
+>>>>>>> fc072a759fb3118ad40b94721638bb7546d1b4a2
