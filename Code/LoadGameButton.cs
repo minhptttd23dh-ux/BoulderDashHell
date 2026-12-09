@@ -3,6 +3,8 @@ using System;
 
 namespace BoulderDash {
 
+
+// Code for loading the game when the start game button is pressed
 public partial class LoadGameButton : Button
 {
 	[Export] PackedScene sceneToSwitchTo;

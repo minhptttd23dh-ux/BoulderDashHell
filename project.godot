@@ -14,6 +14,10 @@ config/name="Boulder Dash"
 run/main_scene="uid://c31eqlmqadl6x"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 
+[audio]
+
+buses/default_bus_layout="uid://5qampietlvyl"
+
 [display]
 
 window/size/viewport_width=1280

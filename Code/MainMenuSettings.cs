@@ -19,6 +19,8 @@ public partial class MainMenuSettings : Control
 		goBackList.Add(returnIndex);
 		}
 
+// Create functions for switching menu
+
 	public void SwapMenuBack() {
 		if(!goBackList.Any()) return;
 		SwapMenu(goBackList[goBackList.Count - 1], -1);
@@ -33,6 +35,7 @@ public partial class MainMenuSettings : Control
 	private void OnQuitPressed(){
 		GetTree().Quit();
 	}
+
 
 }
 

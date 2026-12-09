@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://3u5s81qiyf5h"]
 
-[ext_resource type="Script" uid="uid://d4dybfpmspw8d" path="res://MusicManager.cs" id="1_7bbi8"]
+[ext_resource type="AudioStream" uid="uid://64qv676cmf1" path="res://Audio/hellawaits.mp3" id="1_y4juv"]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=412546528]
-script = ExtResource("1_7bbi8")
+[node name="MusicManager" type="AudioStreamPlayer" unique_id=412546528]
+stream = ExtResource("1_y4juv")
+autoplay = true
+bus = &"Game"
+parameters/looping = true

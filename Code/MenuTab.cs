@@ -3,6 +3,8 @@ using System;
 
 namespace BoulderDash {
 
+
+// Code for the visibility of menus when manipulating them
 public partial class MenuTab : PanelContainer
 {
 	private MainMenuSettings mainMenu;

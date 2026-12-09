@@ -3,6 +3,8 @@ using System;
 
 namespace BoulderDash {
 
+
+// Code for the menu switch button
 public partial class StartButton : Button
 {
 	[Export] Node SwitchToMenu;
