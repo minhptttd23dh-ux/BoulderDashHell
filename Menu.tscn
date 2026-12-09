@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://bhcie3pmlwdvi" path="res://Fonts/title.otf" id="1_5yleq"]
 [ext_resource type="Script" uid="uid://br1f5x5da1gww" path="res://Code/MainMenuSettings.cs" id="1_ylpcl"]
-[ext_resource type="Texture2D" uid="uid://dna33duq83jy2" path="res://Art/Background.png" id="2_hcwhg"]
+[ext_resource type="Texture2D" uid="uid://csu5wei5ex88h" path="res://Art/title_screen2.png" id="2_hcwhg"]
 [ext_resource type="FontFile" uid="uid://dmd7ji86i0c4q" path="res://Fonts/body.ttf" id="2_ylpcl"]
 [ext_resource type="Script" uid="uid://cdr431efa0h6f" path="res://Code/MenuTab.cs" id="3_cx167"]
 [ext_resource type="Script" uid="uid://b24mhftrnujbh" path="res://Code/StartButton.cs" id="5_dolsu"]
@@ -25,15 +25,17 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -641.0
-offset_top = -356.0
-offset_right = 638.0
-offset_bottom = 360.0
+offset_left = -639.0
+offset_top = -357.0
+offset_right = 637.0
+offset_bottom = 357.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_hcwhg")
+expand_mode = 1
 
 [node name="Label" type="Label" parent="." unique_id=1600109059]
+visible = false
 layout_mode = 0
 offset_left = -171.5
 offset_top = -357.0
