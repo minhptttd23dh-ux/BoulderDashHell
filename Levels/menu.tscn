@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bixt0g6ymi7k0"]
+
+[ext_resource type="Texture2D" uid="uid://ccjr3ior3it5r" path="res://Art/title_screen.png" id="1_r1q1u"]
+[ext_resource type="Texture2D" uid="uid://baygubra27l1" path="res://Art/play.png" id="2_m1ans"]
+[ext_resource type="Texture2D" uid="uid://cr87ww14uogbu" path="res://Art/options.png" id="3_xarby"]
+[ext_resource type="Texture2D" uid="uid://cs7exjh632w54" path="res://Art/exitbutton.png" id="4_k63d0"]
+
+[node name="Menu" type="Node2D" unique_id=1997629886]
+
+[node name="TitleScreen" type="Sprite2D" parent="." unique_id=1671433196]
+position = Vector2(638.225, 359.005)
+scale = Vector2(0.66481483, 0.66481483)
+texture = ExtResource("1_r1q1u")
+
+[node name="Button" type="Button" parent="." unique_id=552029943]
+offset_left = 549.0
+offset_top = 298.0
+offset_right = 742.0
+offset_bottom = 388.0
+icon = ExtResource("2_m1ans")
+flat = true
+
+[node name="Button2" type="Button" parent="." unique_id=1981472191]
+offset_left = 356.0
+offset_top = 298.0
+offset_right = 549.0
+offset_bottom = 388.0
+icon = ExtResource("3_xarby")
+flat = true
+
+[node name="Button3" type="Button" parent="." unique_id=780497986]
+offset_left = 742.0
+offset_top = 298.0
+offset_right = 935.0
+offset_bottom = 388.0
+icon = ExtResource("4_k63d0")
+flat = true
